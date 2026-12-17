@@ -213,6 +213,36 @@ app.get("/api/popular-classes", async (req, res) => {
 });
 
 
+// #route - Get the booked classes shown on "My Schedule" from Sanity
+app.get("/api/my-schedule", async (req, res) => {
+
+    try {
+
+        // #sanity - Fetch all entries, ordered as set in Studio
+        const entries = await sanityClient.fetch(`
+            *[_type == "myScheduleEntry"] | order(order asc) {
+                day,
+                time,
+                className
+            }
+        `);
+
+        // #response - Send the entries to the frontend
+        res.json(entries);
+
+    } catch (error) {
+
+        console.error("Error fetching My Schedule from Sanity:", error);
+
+        res.status(500).json({
+            message: "Failed to fetch My Schedule."
+        });
+
+    }
+
+});
+
+
 // #route - Search for classes and trainers by keyword
 app.get("/api/search", async (req, res) => {
 

@@ -9,6 +9,7 @@ import Homepage from "./pages/homepage/HomePage";
 import PopularClasses from "./pages/PopularClasses/PopularClasses";
 import Schedule from "./pages/schedule/Schedule";
 import Search from "./pages/search/Search";
+import MySchedule from "./pages/mySchedule/MySchedule";
 
 // #component - Main application routing
 const App = () => {
@@ -43,6 +44,13 @@ const App = () => {
                 <Route
                     path="/search"
                     element={<Search />}
+                />
+
+
+                {/* #child - My Schedule */}
+                <Route
+                    path="/my-schedule"
+                    element={<MySchedule />}
                 />
 
             </Route>

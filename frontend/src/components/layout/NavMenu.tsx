@@ -15,6 +15,7 @@ const NAV_LINKS = [
     { to: "/popular-classes", label: "Popular Classes" },
     { to: "/schedule", label: "Schedule" },
     { to: "/search", label: "Search" },
+    { to: "/my-schedule", label: "My Schedule" },
 ];
 
 
