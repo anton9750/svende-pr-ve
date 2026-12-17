@@ -7,6 +7,9 @@ import { ThemeProvider } from "styled-components";
 // #app - Main application
 import App from "./App";
 
+// #context - Client-side auth state
+import { AuthProvider } from "./context/AuthContext";
+
 // #styles - Global application styles
 import { GlobalStyle } from "./styles/GlobalStyle";
 import { theme } from "./styles/theme";
@@ -27,8 +30,13 @@ ReactDOM.createRoot(rootElement!).render(
                 {/* #global - Applies global CSS */}
                 <GlobalStyle />
 
-                {/* #app - Renders application routes */}
-                <App />
+                {/* #auth - Client-side session, available to every route */}
+                <AuthProvider>
+
+                    {/* #app - Renders application routes */}
+                    <App />
+
+                </AuthProvider>
 
             </ThemeProvider>
 

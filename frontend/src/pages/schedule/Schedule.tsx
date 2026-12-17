@@ -1,10 +1,13 @@
 
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import styled from "styled-components";
 
 // #hook - Fetch Schedule data
 import { useSchedule } from "../../hooks/useSchedule";
 
-// #components - Schedule page components
+// #context - Schedule is a logged-out-only page
+import { useAuth } from "../../context/AuthContext";
 
 // #components - Schedule page components
 import ScheduleHero from "../../components/schedule/ScheduleHero";
@@ -58,22 +61,22 @@ const Schedule = () => {
     // #hook - Get Schedule data, loading and error
     const { schedule, loading, error } = useSchedule();
 
+    // #auth - This page only applies before logging in
+    const { user } = useAuth();
+    const navigate = useNavigate();
 
-    // #loading - Show loading message
-    if (loading) {
-        return <p>Loading Schedule...</p>;
-    }
+    useEffect(() => {
+
+        if (user) {
+            navigate("/profile");
+        }
+
+    }, [user, navigate]);
 
 
-    // #error - Show error message
-    if (error) {
-        return <p>Could not load Schedule: {error}</p>;
-    }
-
-
-    // #validation - Check if Schedule data exists
-    if (!schedule) {
-        return <p>No Schedule data found.</p>;
+    // #guard - Render nothing while redirecting away
+    if (user) {
+        return null;
     }
 
 
@@ -81,33 +84,47 @@ const Schedule = () => {
 
         <PageContainer>
 
-            {/* #hero - Main Schedule image and signup button */}
-            <ScheduleHero image={schedule.heroImage} />
+            {/* #hero - Main Schedule image and Sign up button. Shown no
+                matter what the backend/Sanity fetch below does, so Sign up
+                is always reachable. */}
+            <ScheduleHero image={schedule?.heroImage ?? null} />
+
+
+            {/* #loading - Show loading message */}
+            {loading && <p>Loading Schedule...</p>}
+
+
+            {/* #error - Show error message */}
+            {error && <p>Could not load Schedule: {error}</p>}
 
 
             {/* #content - Schedule information */}
-            <ContentSection>
+            {!loading && !error && schedule && (
 
-                {/* #schedule - Schedule heading and page title */}
-                <Block>
-                    <SectionTitle>
-                        {schedule.title}
-                    </SectionTitle>
-                </Block>
+                <ContentSection>
 
-
-                {/* #trainer - Trainer heading and information */}
-                {schedule.trainer && (
+                    {/* #schedule - Schedule heading and page title */}
                     <Block>
                         <SectionTitle>
-                            Trainer
+                            {schedule.title}
                         </SectionTitle>
-
-                        <TrainerProfile trainer={schedule.trainer} />
                     </Block>
-                )}
 
-            </ContentSection>
+
+                    {/* #trainer - Trainer heading and information */}
+                    {schedule.trainer && (
+                        <Block>
+                            <SectionTitle>
+                                Trainer
+                            </SectionTitle>
+
+                            <TrainerProfile trainer={schedule.trainer} />
+                        </Block>
+                    )}
+
+                </ContentSection>
+
+            )}
 
         </PageContainer>
 

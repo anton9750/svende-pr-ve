@@ -1,5 +1,6 @@
 
 import styled from "styled-components";
+import { useNavigate } from "react-router-dom";
 
 // #component - Reuse the same live-clock logic used in PopularClasses' TopBar
 import ClockDisplay from "../shared/ClockDisplay";
@@ -8,6 +9,16 @@ import ClockDisplay from "../shared/ClockDisplay";
 interface ScheduleHeroProps {
     image: string | null;
 }
+
+
+// #fallback - Shown instead of HeroImage when no image is available
+// (e.g. the backend/Sanity isn't reachable), so Sign up still shows up.
+const HeroFallback = styled.div`
+    width: 100%;
+    height: 100%;
+
+    background: ${({ theme }) => theme.colors.surfaceLight};
+`;
 
 
 // #styled - Hero image container
@@ -117,21 +128,22 @@ const SignupButton = styled.button`
 // #component - Schedule hero section
 const ScheduleHero = ({ image }: ScheduleHeroProps) => {
 
-    // #validation - Don't render an empty image
-    if (!image) {
-        return null;
-    }
+    const navigate = useNavigate();
 
 
     return (
 
         <HeroContainer>
 
-            {/* #image - Main Schedule image */}
-            <HeroImage
-                src={image}
-                alt="Fitness training"
-            />
+            {/* #image - Main Schedule image, or a fallback so Sign up always shows */}
+            {image ? (
+                <HeroImage
+                    src={image}
+                    alt="Fitness training"
+                />
+            ) : (
+                <HeroFallback />
+            )}
 
 
             {/* #clock - Live time, reusing the same logic as PopularClasses' TopBar */}
@@ -160,7 +172,7 @@ const ScheduleHero = ({ image }: ScheduleHeroProps) => {
 
             {/* #button - Signup button over image */}
             <BottomOverlay>
-                <SignupButton type="button">
+                <SignupButton type="button" onClick={() => navigate("/login")}>
                     Sign up
                 </SignupButton>
             </BottomOverlay>

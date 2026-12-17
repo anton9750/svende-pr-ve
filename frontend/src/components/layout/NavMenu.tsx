@@ -3,19 +3,20 @@ import { useState } from "react";
 import styled from "styled-components";
 import { NavLink } from "react-router-dom";
 
+// #context - Logged-in user and logout action
+import { useAuth } from "../../context/AuthContext";
+
 // #props - Optional styling hook for the wrapper
 interface NavMenuProps {
     className?: string;
 }
 
 
-// #data - Pages reachable from the menu
+// #data - Pages always reachable from the menu, regardless of login state
 const NAV_LINKS = [
     { to: "/", label: "Home" },
     { to: "/popular-classes", label: "Popular Classes" },
-    { to: "/schedule", label: "Schedule" },
     { to: "/search", label: "Search" },
-    { to: "/my-schedule", label: "My Schedule" },
 ];
 
 
@@ -85,11 +86,36 @@ const DropdownLink = styled(NavLink)`
 `;
 
 
+// #styled - "Log out" action, visually identical to the link items above
+const DropdownButton = styled.button`
+    width: 100%;
+
+    padding: ${({ theme }) => theme.spacing.md};
+
+    background: none;
+    border: none;
+    text-align: left;
+
+    font-size: 0.9375rem;
+    font-weight: 600;
+
+    color: #000000;
+    cursor: pointer;
+
+    &:hover {
+        background: #f2f2f2;
+    }
+`;
+
+
 // #component - Navigation menu
 const NavMenu = ({ className }: NavMenuProps) => {
 
     // #state - Controls whether the dropdown is visible
     const [isOpen, setIsOpen] = useState(false);
+
+    // #auth - Logged-in user and logout action
+    const { user, logout } = useAuth();
 
 
     // #function - Toggle menu visibility
@@ -116,20 +142,41 @@ const NavMenu = ({ className }: NavMenuProps) => {
                 onClick={toggleMenu}
             >
 
-                <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                >
-                    <line x1="4" y1="7" x2="20" y2="7" />
-                    <line x1="4" y1="12" x2="20" y2="12" />
-                    <line x1="4" y1="17" x2="20" y2="17" />
-                </svg>
+                {/* #icon - Hamburger lines when closed, X when open */}
+                {isOpen ? (
+
+                    <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                    >
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                    </svg>
+
+                ) : (
+
+                    <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                    >
+                        <line x1="4" y1="7" x2="20" y2="7" />
+                        <line x1="4" y1="12" x2="20" y2="12" />
+                        <line x1="4" y1="17" x2="20" y2="17" />
+                    </svg>
+
+                )}
 
             </IconButton>
 
@@ -152,6 +199,52 @@ const NavMenu = ({ className }: NavMenuProps) => {
                         </DropdownLink>
 
                     ))}
+
+
+                    {/* #guest - Schedule only applies before you're logged in */}
+                    {!user && (
+                        <DropdownLink to="/schedule" onClick={closeMenu}>
+                            Schedule
+                        </DropdownLink>
+                    )}
+
+
+                    {/* #auth - Only reachable once logged in */}
+                    {user && (
+                        <DropdownLink to="/my-schedule" onClick={closeMenu}>
+                            My Schedule
+                        </DropdownLink>
+                    )}
+
+
+                    {/* #auth - Only reachable once logged in */}
+                    {user && (
+                        <DropdownLink to="/profile" onClick={closeMenu}>
+                            My Profile
+                        </DropdownLink>
+                    )}
+
+
+                    {/* #auth - "Log in" when logged out, "Log out" when logged in */}
+                    {user ? (
+
+                        <DropdownButton
+                            type="button"
+                            onClick={() => {
+                                logout();
+                                closeMenu();
+                            }}
+                        >
+                            Log out
+                        </DropdownButton>
+
+                    ) : (
+
+                        <DropdownLink to="/login" onClick={closeMenu}>
+                            Log in
+                        </DropdownLink>
+
+                    )}
 
                 </Dropdown>
 

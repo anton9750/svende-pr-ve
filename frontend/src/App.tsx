@@ -10,6 +10,8 @@ import PopularClasses from "./pages/PopularClasses/PopularClasses";
 import Schedule from "./pages/schedule/Schedule";
 import Search from "./pages/search/Search";
 import MySchedule from "./pages/mySchedule/MySchedule";
+import Login from "./pages/login/Login";
+import Profile from "./pages/profile/Profile";
 
 // #component - Main application routing
 const App = () => {
@@ -51,6 +53,20 @@ const App = () => {
                 <Route
                     path="/my-schedule"
                     element={<MySchedule />}
+                />
+
+
+                {/* #child - Login (also creates the account on first login) */}
+                <Route
+                    path="/login"
+                    element={<Login />}
+                />
+
+
+                {/* #child - Static profile, shown after login */}
+                <Route
+                    path="/profile"
+                    element={<Profile />}
                 />
 
             </Route>
