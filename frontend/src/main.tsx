@@ -19,7 +19,7 @@ ReactDOM.createRoot(rootElement!).render(
     <React.StrictMode>
 
         {/* #router - Enables page navigation */}
-        <BrowserRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
 
             {/* #theme - Provides design tokens to styled-components */}
             <ThemeProvider theme={theme}>
