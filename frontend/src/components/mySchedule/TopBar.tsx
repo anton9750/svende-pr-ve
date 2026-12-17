@@ -27,14 +27,30 @@ const IconButton = styled.button`
     cursor: pointer;
 `;
 
-// #styled - Top bar title
+// #styled - Top bar title, with a short accent underline
 const Title = styled.h1`
+    position: relative;
     margin: 0;
+    padding-bottom: ${({ theme }) => theme.spacing.xs};
 
     font-size: 1.125rem;
     font-weight: 700;
 
     color: ${({ theme }) => theme.colors.text};
+
+    &::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+
+        width: 24px;
+        height: 3px;
+
+        background: ${({ theme }) => theme.colors.primary};
+        border-radius: ${({ theme }) => theme.borderRadius.full};
+    }
 `;
 
 // #styled - Balances the back button so the title stays centered
